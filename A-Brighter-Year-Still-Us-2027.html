@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>A Brighter Year, Still Us — 2027 Gift for Mas Dipta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #7ec8f8;
+    --sky-mid: #bde3fc;
+    --sky-bottom: #eef8ff;
+    --sun-yellow: #ffd95a;
+    --sun-glow: #fff1b8;
+    --pastel-pink: #ffc4d6;
+    --pastel-pink-dark: #ff8fb1;
+    --pastel-lavender: #dcd0ff;
+    --champagne: #f6e3ba;
+    --paper-cream: #fffdf7;
+    --paper-warm: #fdf6e7;
+    --ink: #3c3a47;
+    --ink-soft: #686478;
+    --accent-blue: #4a90e2;
+    --accent-coral: #ff758f;
+    --shadow-soft: 0 12px 30px rgba(74, 144, 226, 0.16);
+    --shadow-card: 0 10px 25px rgba(60, 58, 71, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #87cefa 0%, #c6e8ff 30%, #eef8ff 70%, #fffaf0 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, .display-font {
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  .handwriting {
+    font-family: 'Caveat', cursive;
+  }
+
+  /* Sky & Ambient Background */
+  .sky-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .sun-orb {
+    position: absolute;
+    top: 32px;
+    right: 6%;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9d6 20%, #ffd95a 65%, rgba(255, 217, 90, 0) 75%);
+    box-shadow: 0 0 60px 25px rgba(255, 223, 107, 0.55);
+    animation: sunPulse 6s ease-in-out infinite;
+    transition: transform 0.8s ease, box-shadow 0.8s ease;
+  }
+
+  .sun-orb.super-bright {
+    transform: scale(1.35);
+    box-shadow: 0 0 95px 45px rgba(255, 215, 70, 0.85);
+  }
+
+  @keyframes sunPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
+    filter: drop-shadow(0 6px 12px rgba(126, 200, 248, 0.22));
+    animation: driftCloud linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .cloud.c1 { width: 140px; height: 46px; top: 9%; left: -160px; animation-duration: 46s; }
+  .cloud.c1::before { width: 64px; height: 64px; top: -30px; left: 22px; }
+  .cloud.c1::after { width: 48px; height: 48px; top: -18px; left: 72px; }
+
+  .cloud.c2 { width: 180px; height: 54px; top: 22%; left: -200px; animation-duration: 62s; animation-delay: -18s; opacity: 0.8; }
+  .cloud.c2::before { width: 80px; height: 80px; top: -38px; left: 28px; }
+  .cloud.c2::after { width: 58px; height: 58px; top: -22px; left: 94px; }
+
+  .cloud.c3 { width: 120px; height: 38px; top: 48%; left: -150px; animation-duration: 54s; animation-delay: -32s; opacity: 0.7; }
+  .cloud.c3::before { width: 52px; height: 52px; top: -24px; left: 18px; }
+  .cloud.c3::after { width: 40px; height: 40px; top: -14px; left: 60px; }
+
+  @keyframes driftCloud {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(100vw + 380px)); }
+  }
+
+  /* Butterflies & Birds */
+  .butterfly {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 2;
+    animation: flutterFly 18s ease-in-out infinite;
+  }
+  .butterfly.b2 { top: 35%; left: 10%; animation-duration: 23s; animation-delay: -7s; font-size: 18px; }
+  .butterfly.b1 { top: 18%; left: 75%; }
+
+  @keyframes flutterFly {
+    0%   { transform: translate(0, 0) rotate(6deg); }
+    25%  { transform: translate(-120px, -45px) rotate(-10deg); }
+    50%  { transform: translate(-220px, 30px) rotate(12deg); }
+    75%  { transform: translate(-90px, 65px) rotate(-8deg); }
+    100% { transform: translate(0, 0) rotate(6deg); }
+  }
+
+  /* Floating Top Bar (Music + Progress) */
+  .top-hud {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94%, 760px);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    z-index: 90;
+    box-shadow: 0 8px 24px rgba(74, 144, 226, 0.16);
+  }
+
+  .hud-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .progress-pill {
+    flex: 1;
+    height: 8px;
+    background: #e3f2fd;
+    border-radius: 999px;
+    overflow: hidden;
+    max-width: 190px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7ec8f8, #ff8fb1, #ffd95a);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+
+  .music-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-pill-sm {
+    border: none;
+    background: #eef7ff;
+    color: var(--accent-blue);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .btn-pill-sm:hover { background: #dceeff; transform: translateY(-1px); }
+  .btn-pill-sm.active { background: var(--pastel-pink); color: #6d213c; }
+
+  .vol-slider {
+    width: 56px;
+    accent-color: var(--accent-coral);
+    cursor: pointer;
+  }
+
+  .spotify-drawer {
+    position: fixed;
+    top: 62px;
+    right: max(3%, calc(50% - 370px));
+    width: min(320px, 92vw);
+    background: #fff;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.14);
+    border: 2px solid var(--pastel-pink);
+    z-index: 89;
+    display: none;
+  }
+  .spotify-drawer.open { display: block; animation: popIn 0.25s ease; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Opening Screen */
+  #opening-screen {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 84px 20px 40px;
+    z-index: 5;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  #opening-screen.hidden-story {
+    display: none;
+  }
+
+  .opening-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 3px solid #ffffff;
+    border-radius: 32px;
+    padding: 32px 24px 36px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+  }
+
+  .tag-badge {
+    display: inline-block;
+    background: var(--sun-glow);
+    color: #8a6400;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    border: 1.5px solid var(--sun-yellow);
+  }
+
+  .opening-title {
+    font-size: clamp(1.85rem, 6vw, 2.5rem);
+    color: var(--accent-blue);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .opening-sub {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  /* Animated Opening Envelope */
+  .hero-envelope-wrap {
+    margin: 22px auto 24px;
+    width: 190px;
+    height: 130px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .hero-envelope {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffd6e4, #ffebf2);
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 10px 22px rgba(255, 143, 177, 0.3);
+    border: 2px solid #fff;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .hero-envelope-wrap:hover .hero-envelope { transform: translateY(-4px) rotate(-1.5deg); }
+
+  .hero-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    background: linear-gradient(180deg, #ffb3cc, #ffc9db);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 3;
+  }
+  .hero-envelope.opened .hero-flap { transform: rotateX(180deg); }
+
+  .hero-ribbon {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--sun-yellow);
+    color: #7d5800;
+    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 4;
+    border: 2px solid #fff;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .hero-envelope.opened .hero-ribbon { transform: translateX(-50%) scale(0); opacity: 0; }
+
+  .bayam-peek-opening {
+    position: absolute;
+    bottom: -14px;
+    right: -14px;
+    width: 82px;
+    height: 82px;
+    animation: gentleBounce 2.2s ease-in-out infinite;
+    z-index: 6;
+  }
+  .bayam-peek-opening.excited {
+    animation: superBounce 0.45s ease infinite;
+  }
+
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0) rotate(3deg); }
+    50% { transform: translateY(-8px) rotate(-3deg); }
+  }
+  @keyframes superBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-18px) scale(1.1); }
+  }
+
+  .btn-main {
+    background: linear-gradient(135deg, #ff7ea5, #ff9ebb);
+    color: #fff;
+    border: 3px solid #fff;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 14px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(255, 126, 165, 0.38);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-main:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 26px rgba(255, 126, 165, 0.48); }
+  .btn-main:active { transform: scale(0.98); }
+
+  .btn-sky {
+    background: linear-gradient(135deg, #5aa9ff, #84c2ff);
+    box-shadow: 0 10px 22px rgba(90, 169, 255, 0.34);
+  }
+
+  /* Main Storybook Container */
+  #storybook-main {
+    display: none;
+    position: relative;
+    z-index: 5;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 86px 18px 110px;
+  }
+  #storybook-main.visible { display: block; animation: fadeUp 0.8s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Chapter Quick Nav Pills */
+  .chapter-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 6px 2px 14px;
+    margin-bottom: 20px;
+    scrollbar-width: none;
+  }
+  .chapter-nav::-webkit-scrollbar { display: none; }
+  .nav-chip {
+    flex: 0 0 auto;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid #d4ecff;
+    color: var(--ink-soft);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.82rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .nav-chip:hover { background: var(--sun-glow); color: #7a5800; border-color: var(--sun-yellow); }
+
+  /* Chapter Card Base */
+  .chapter-section {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border: 3px solid #ffffff;
+    border-radius: 30px;
+    padding: 28px 22px;
+    margin-bottom: 34px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chapter-kicker {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--accent-coral);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .chapter-heading {
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    color: var(--accent-blue);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  /* Chapter 1: Calendar 2026 -> 2027 */
+  .calendar-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 18px 0;
+    position: relative;
+  }
+
+  .rising-sun-behind {
+    width: 120px;
+    height: 60px;
+    border-radius: 120px 120px 0 0;
+    background: radial-gradient(circle at bottom, #fff5b8, #ffd24c);
+    box-shadow: 0 -8px 28px rgba(255, 210, 76, 0.65);
+    margin-bottom: -14px;
+    transition: transform 0.7s ease;
+  }
+  .rising-sun-behind.risen { transform: translateY(-14px) scale(1.12); }
+
+  .flip-calendar {
+    width: 220px;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 12px 26px rgba(74, 144, 226, 0.2);
+    border: 3px solid #e3f2fd;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.5s ease;
+  }
+  .flip-calendar.flipping { transform: rotateY(360deg) scale(1.04); }
+
+  .cal-top {
+    background: linear-gradient(135deg, #ff85a8, #ffa6c1);
+    color: #fff;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    padding: 10px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+  }
+  .cal-top.year-2027 { background: linear-gradient(135deg, #4a90e2, #7ec8f8); }
+
+  .cal-body {
+    padding: 20px 16px;
+  }
+  .cal-year {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .cal-caption {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  .date-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .sticker-chip {
+    background: var(--paper-warm);
+    border: 2px dashed #f3c669;
+    border-radius: 16px;
+    padding: 8px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.88rem;
+    color: #7d5800;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .sticker-chip:hover { transform: rotate(-2deg) scale(1.05); background: #fff4d2; }
+
+  .sticker-reveal-box {
+    min-height: 48px;
+    background: #f2f9ff;
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-bottom: 16px;
+    border: 1.5px solid #d4ecff;
+  }
+
+  /* Chapter 2: Scrapbook Pocket Letter */
+  .pocket-container {
+    background: repeating-linear-gradient(45deg, #fff6f9, #fff6f9 12px, #ffedf3 12px, #ffedf3 24px);
+    border: 2px solid #ffc9db;
+    border-radius: 24px;
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+  }
+
+  .letter-paper {
+    display: none;
+    text-align: left;
+    background: var(--paper-cream);
+    background-image: linear-gradient(#e8eff7 1px, transparent 1px);
+    background-size: 100% 30px;
+    border-radius: 18px;
+    padding: 26px 22px;
+    margin-top: 18px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    border: 1.5px solid #f0e6d2;
+    line-height: 30px;
+    font-size: 1rem;
+    color: #3a3742;
+    animation: unfoldPaper 0.55s ease;
+  }
+  .letter-paper.open { display: block; }
+
+  @keyframes unfoldPaper {
+    from { opacity: 0; transform: scaleY(0.2); transform-origin: top; }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+
+  .letter-paper p { margin-bottom: 16px; }
+
+  .jealousy-callout {
+    background: #fff8dc;
+    border-left: 4px solid #ffd24c;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin: 16px 0;
+    line-height: 1.65;
+  }
+
+  /* Chapter 3: Interactive Digital Scrapbook */
+  .scrapbook-closed-cover {
+    background: linear-gradient(135deg, #ffd1e1 0%, #e5d4ff 55%, #cce9ff 100%);
+    border: 4px solid #fff;
+    border-radius: 24px;
+    padding: 36px 22px;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(140, 120, 190, 0.22);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.25s ease;
+  }
+  .scrapbook-closed-cover:hover { transform: translateY(-4px); }
+
+  .washi-tape {
+    position: absolute;
+    width: 84px;
+    height: 22px;
+    background: rgba(255, 217, 90, 0.72);
+    top: -10px;
+    left: 24px;
+    transform: rotate(-8deg);
+    border-radius: 3px;
+  }
+  .washi-tape.right {
+    left: auto;
+    right: 24px;
+    background: rgba(168, 224, 255, 0.8);
+    transform: rotate(7deg);
+  }
+
+  .scrapbook-open-book {
+    display: none;
+    background: #fdf8ee;
+    border: 3px solid #eedfc5;
+    border-radius: 24px;
+    padding: 24px 18px;
+    position: relative;
+    box-shadow: inset 0 0 24px rgba(215, 195, 160, 0.25);
+    animation: popIn 0.4s ease;
+  }
+  .scrapbook-open-book.active { display: block; }
+
+  .scrap-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dashed #e2d1b3;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .scrap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .sticky-note {
+    background: #fff9c4;
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 3px 5px 12px rgba(0,0,0,0.06);
+    transform: rotate(-1deg);
+    position: relative;
+    font-size: 0.95rem;
+  }
+  .sticky-note.pink { background: #ffe4ee; transform: rotate(1.2deg); }
+  .sticky-note.blue { background: #e3f4ff; transform: rotate(-0.8deg); }
+  .sticky-note.lav  { background: #efe8ff; transform: rotate(1deg); }
+
+  .folded-note {
+    background: #fff;
+    border: 2px dashed #ff9ebb;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .folded-note:hover { background: #fff5f8; }
+  .folded-secret {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ffd6e4;
+    color: #9e2a52;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .folded-note.unfolded .folded-secret { display: block; }
+
+  .scrap-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Chapter 4: Bayam's Little World */
+  .bayam-habitat {
+    background: linear-gradient(180deg, #dff4ff 0%, #e7f9d9 68%, #d4f0be 100%);
+    border-radius: 24px;
+    padding: 22px 16px;
+    border: 2.5px solid #ffffff;
+    text-align: center;
+    position: relative;
+  }
+
+  .speech-bubble {
+    display: inline-block;
+    background: #fff;
+    border: 2px solid #ffd24c;
+    border-radius: 20px;
+    padding: 10px 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.98rem;
+    color: var(--ink);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .bayam-stage-box {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 6px 0 14px;
+  }
+
+  .bayam-character {
+    width: 118px;
+    height: 118px;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+  }
+  .bayam-character.walk { animation: bayamWalk 1.4s ease-in-out; }
+  .bayam-character.excited { animation: superBounce 0.45s ease 3; }
+  .bayam-character.sleep { transform: rotate(-12deg) scale(0.95); opacity: 0.92; }
+  .bayam-character.peek { transform: translateY(14px) scale(0.92); }
+
+  @keyframes bayamWalk {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-45px) rotate(-6deg); }
+    75% { transform: translateX(45px) rotate(6deg); }
+    100% { transform: translateX(0); }
+  }
+
+  .blanket-overlay {
+    display: none;
+    position: absolute;
+    bottom: 16px;
+    width: 110px;
+    height: 54px;
+    background: repeating-linear-gradient(90deg, #ffc4d6, #ffc4d6 10px, #ffe5ee 10px, #ffe5ee 20px);
+    border-radius: 16px 16px 10px 10px;
+    border: 2px solid #fff;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.78rem;
+    color: #8f2d52;
+    align-items: center;
+    justify-content: center;
+  }
+  .blanket-overlay.visible { display: flex; }
+
+  .habitat-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  @media (min-width: 540px) {
+    .habitat-actions { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .toy-btn {
+    background: #fff;
+    border: 2px solid #cde9ff;
+    border-radius: 16px;
+    padding: 10px 8px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease;
+  }
+  .toy-btn:hover { transform: translateY(-2px); border-color: var(--accent-coral); }
+
+  /* Chapter 5: Bayam's Letter Envelope */
+  .paw-envelope {
+    background: linear-gradient(135deg, #fff6d6, #ffecb3);
+    border: 2.5px dashed #f0b938;
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .bayam-letter-body {
+    display: none;
+    text-align: left;
+    background: #fffef9;
+    border-radius: 18px;
+    padding: 22px 20px;
+    margin-top: 16px;
+    border: 1.5px solid #f5dfa0;
+    line-height: 1.75;
+    animation: unfoldPaper 0.5s ease;
+  }
+  .bayam-letter-body.open { display: block; }
+  .bayam-letter-body p { margin-bottom: 14px; }
+
+  /* Chapter 6: Mini Game */
+  .game-wrapper {
+    background: linear-gradient(180deg, #9ad6ff 0%, #dff4ff 75%, #c9f0b4 75%, #b5e69c 100%);
+    border-radius: 24px;
+    border: 3px solid #fff;
+    padding: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .game-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.9);
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+
+  #gameCanvas {
+    width: 100%;
+    height: 330px;
+    display: block;
+    border-radius: 16px;
+    touch-action: none;
+    cursor: pointer;
+  }
+
+  .game-overlay {
+    position: absolute;
+    inset: 58px 14px 14px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .game-overlay.hidden { display: none; }
+
+  .badge-unlocked {
+    background: linear-gradient(135deg, #ffe680, #ffd24c);
+    color: #6b4b00;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    box-shadow: 0 6px 16px rgba(255, 210, 76, 0.45);
+    margin: 12px 0;
+    font-size: 0.92rem;
+  }
+
+  /* Chapter 7: For Your Hard Days */
+  .garden-serenity {
+    background: linear-gradient(180deg, #e8f6ff 0%, #f5fbff 65%, #eaf9e6 100%);
+    border-radius: 22px;
+    padding: 22px 18px;
+    border: 2px solid #d8eeff;
+    margin-top: 14px;
+  }
+
+  .flower-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 1.8rem;
+    margin: 16px 0 8px;
+  }
+  .flower-item {
+    display: inline-block;
+    transform: scale(0.75);
+    opacity: 0.65;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+  }
+  .flower-item.bloomed {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+
+  .sunshine-toast {
+    display: none;
+    margin-top: 14px;
+    background: #fff9db;
+    border: 2px solid #ffd95a;
+    color: #7c5800;
+    font-family: 'Fredoka', sans-serif;
+    padding: 10px 16px;
+    border-radius: 16px;
+    text-align: center;
+    animation: popIn 0.35s ease;
+  }
+  .sunshine-toast.show { display: block; }
+
+  /* Chapter 8: Wish List */
+  .wishlist-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 16px 0;
+  }
+  @media (min-width: 560px) {
+    .wishlist-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .wish-item {
+    background: #f9fcff;
+    border: 2px solid #dceeff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .wish-item:hover { border-color: #9ed0ff; transform: translateY(-1px); }
+  .wish-item.checked {
+    background: #fff6fa;
+    border-color: #ffb3cc;
+  }
+
+  .wish-box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 2px solid #8ec5fc;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    background: #fff;
+    transition: transform 0.25s ease, background 0.2s ease;
+  }
+  .wish-item.checked .wish-box {
+    background: var(--pastel-pink-dark);
+    border-color: var(--pastel-pink-dark);
+    color: #fff;
+    transform: scale(1.12) rotate(6deg);
+  }
+
+  .wishlist-complete-banner {
+    display: none;
+    background: linear-gradient(135deg, #fff5cc, #ffe3ee);
+    border: 2px solid #ffd24c;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    color: #7c4d00;
+    margin-top: 12px;
+    animation: popIn 0.4s ease;
+  }
+  .wishlist-complete-banner.show { display: block; }
+
+  /* Chapter 9: Hello 2027 Celebration */
+  .celebration-stage {
+    background: linear-gradient(180deg, #bfe6ff 0%, #e7f6ff 55%, #fff5d6 100%);
+    border-radius: 24px;
+    padding: 26px 18px;
+    text-align: center;
+    border: 2.5px solid #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .countdown-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .cd-unit {
+    background: rgba(255,255,255,0.92);
+    border-radius: 16px;
+    padding: 10px 14px;
+    min-width: 68px;
+    box-shadow: 0 6px 14px rgba(74,144,226,0.12);
+  }
+  .cd-num {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+  }
+  .cd-lbl { font-size: 0.72rem; color: var(--ink-soft); font-weight: 700; text-transform: uppercase; }
+
+  .gift-box-btn {
+    margin: 18px auto 8px;
+    background: linear-gradient(135deg, #ffd95a, #ffec99);
+    border: 3px solid #fff;
+    border-radius: 22px;
+    padding: 16px 24px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 200, 60, 0.35);
+    transition: transform 0.25s ease;
+    display: inline-block;
+  }
+  .gift-box-btn:hover { transform: scale(1.05) rotate(-1deg); }
+
+  .gift-reveal-card {
+    display: none;
+    background: #fff;
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 14px;
+    border: 2px solid var(--pastel-pink);
+    animation: popIn 0.4s ease;
+  }
+  .gift-reveal-card.open { display: block; }
+
+  /* Final Chapter Family Portrait */
+  .family-illustration {
+    background: linear-gradient(180deg, #b8e4ff 0%, #eaf8ff 72%, #d8f5c8 72%, #c5ecaf 100%);
+    border-radius: 24px;
+    padding: 20px 12px 10px;
+    margin: 16px 0 20px;
+    border: 3px solid #fff;
+    text-align: center;
+  }
+
+  /* Floating Particles (Hearts / Confetti) */
+  .floating-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 20px;
+    animation: floatUpFade 2.2s ease-out forwards;
+  }
+
+  @keyframes floatUpFade {
+    0% { opacity: 1; transform: translateY(0) scale(0.7); }
+    100% { opacity: 0; transform: translateY(-160px) scale(1.35) rotate(18deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Ambient Sky Layer -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun-orb" id="globalSun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+  <div class="butterfly b1" aria-hidden="true">🦋</div>
+  <div class="butterfly b2" aria-hidden="true">🦋</div>
+
+  <!-- Top HUD: Progress & Soundtrack ("About You" - The 1975) -->
+  <header class="top-hud">
+    <div class="hud-title">☀️ Still Us • 2027</div>
+    <div class="progress-pill" title="Story progress">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <div class="music-controls">
+      <button class="btn-pill-sm" id="synthToggleBtn" title="Play gentle dreamy chime">🎵 Play</button>
+      <input type="range" class="vol-slider" id="volControl" min="0" max="1" step="0.05" value="0.4" aria-label="Volume">
+      <button class="btn-pill-sm" id="spotifyDrawerBtn" title="Official Soundtrack: About You - The 1975">🎧 About You</button>
+    </div>
+  </header>
+
+  <!-- Official Soundtrack Drawer -->
+  <div class="spotify-drawer" id="spotifyDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-family:'Fredoka',sans-serif;font-size:0.9rem;color:#4a90e2;">🎶 Soundtrack: About You — The 1975</strong>
+      <button class="btn-pill-sm" id="closeSpotifyBtn">✕</button>
+    </div>
+    <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1fDFHXcykq4iw8Gg7s5hG9?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <p style="font-size:0.76rem;color:#686478;margin-top:6px;text-align:center;">
+      Putar lagu resminya di atas atau pakai tombol <b>🎵 Play</b> untuk melodi lembut bawaan.
+    </p>
+  </div>
+
+  <!-- =========================================================
+       03. OPENING — WELCOME TO OUR LITTLE WORLD
+  ========================================================== -->
+  <section id="opening-screen">
+    <div class="opening-card">
+      <span class="tag-badge">✨ A Special 2027 Gift For You ✨</span>
+      <h1 class="opening-title">hey, mas dipta!</h1>
+      <p class="opening-sub">someone made a little world just for you.</p>
+      <p style="color:#686478;font-size:0.95rem;">ready to explore our next chapter?</p>
+
+      <div class="hero-envelope-wrap" id="openingEnvelopeWrap" title="Klik amplopnya!">
+        <div class="hero-envelope" id="heroEnvelope">
+          <div class="hero-flap"></div>
+          <div class="hero-ribbon">💌</div>
+          <div style="position:absolute;bottom:14px;width:100%;text-align:center;font-family:'Caveat',cursive;font-size:1.3rem;color:#8f3a5b;font-weight:700;">
+            For Mas Sayang 🤍
+          </div>
+        </div>
+        <!-- Bayam peeking SVG -->
+        <svg class="bayam-peek-opening" id="bayamOpening" viewBox="0 0 120 120" aria-label="Bayam peeking">
+          <circle cx="34" cy="34" r="15" fill="#f3c68f" stroke="#d99b52" stroke-width="3"/>
+          <circle cx="34" cy="34" r="8" fill="#ffb8c9"/>
+          <circle cx="86" cy="34" r="15" fill="#f3c68f" stroke="#d99b52" stroke-width="3"/>
+          <circle cx="86" cy="34" r="8" fill="#ffb8c9"/>
+          <ellipse cx="60" cy="68" rx="42" ry="38" fill="#fff6e8" stroke="#e2b47d" stroke-width="3"/>
+          <path d="M26 52 Q60 32 94 52 Q88 30 60 30 Q32 30 26 52 Z" fill="#f3c68f"/>
+          <circle cx="45" cy="64" r="5" fill="#2d2936"/>
+          <circle cx="47" cy="62" r="1.8" fill="#fff"/>
+          <circle cx="75" cy="64" r="5" fill="#2d2936"/>
+          <circle cx="77" cy="62" r="1.8" fill="#fff"/>
+          <ellipse cx="36" cy="73" rx="7" ry="4.5" fill="#ffb3c6" opacity="0.75"/>
+          <ellipse cx="84" cy="73" rx="7" ry="4.5" fill="#ffb3c6" opacity="0.75"/>
+          <ellipse cx="60" cy="71" rx="4.5" ry="3.2" fill="#ff85a1"/>
+          <path d="M54 76 Q60 81 66 76" fill="none" stroke="#5a4638" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <button class="btn-main" id="startJourneyBtn">
+        let's go, sayang! ☀️
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN STORYBOOK UNIVERSE
+  ========================================================== -->
+  <main id="storybook-main">
+    <!-- Quick Chapter Navigation -->
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a href="#ch1" class="nav-chip">01. Last Page of 2026</a>
+      <a href="#ch2" class="nav-chip">02. Favorite Person</a>
+      <a href="#ch3" class="nav-chip">03. Scrapbook</a>
+      <a href="#ch4" class="nav-chip">04. Bayam's World</a>
+      <a href="#ch5" class="nav-chip">05. Bayam's Letter</a>
+      <a href="#ch6" class="nav-chip">06. Mini Game</a>
+      <a href="#ch7" class="nav-chip">07. For Hard Days</a>
+      <a href="#ch8" class="nav-chip">08. 2027 Wish List</a>
+      <a href="#ch9" class="nav-chip">09. Hello 2027!</a>
+      <a href="#ch10" class="nav-chip">10. Still Us</a>
+    </nav>
+
+    <!-- 04. CHAPTER ONE — THE LAST PAGE OF 2026 -->
+    <section class="chapter-section" id="ch1">
+      <div class="chapter-kicker">Chapter One</div>
+      <h2 class="chapter-heading">The Last Page of 2026 📖</h2>
+
+      <div style="background:#f5faff;border-radius:18px;padding:16px 18px;border:1.5px solid #d9eeff;margin-bottom:14px;">
+        <p style="margin-bottom:8px;">every year leaves something behind.</p>
+        <p style="margin-bottom:8px;">some memories make us laugh. some teach us something. some days are easier than others.</p>
+        <p style="margin-bottom:8px;">and now, 2026 is slowly reaching its final page.</p>
+        <p style="margin-bottom:4px;">somewhere ahead, a new chapter is waiting.</p>
+        <p style="font-weight:700;color:var(--accent-blue);">a chapter called 2027. ✨</p>
+      </div>
+
+      <div class="calendar-stage">
+        <div class="rising-sun-behind" id="ch1Sun"></div>
+        <div class="flip-calendar" id="ch1Calendar">
+          <div class="cal-top" id="calHeader">DECEMBER 31</div>
+          <div class="cal-body">
+            <div class="cal-year" id="calYearText">2026</div>
+            <div class="cal-caption" id="calCaptionText">halaman terakhir tahun ini</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:0.86rem;color:var(--ink-soft);margin-bottom:8px;">
+        Klik stiker tanggal di bawah untuk membuka pesan kecil:
+      </p>
+      <div class="date-stickers">
+        <button class="sticker-chip" data-msg="🌤️ Terima kasih sudah bertahan dan melewati banyak hal di 2026, mas sayang.">📌 Kenangan 2026</button>
+        <button class="sticker-chip" data-msg="🐹 Tahun di mana keluarga kecil kita makin lengkap bareng si gembul Bayam!">🐾 Momen Kita</button>
+        <button class="sticker-chip" data-msg="🌈 Semoga di 2027 ada lebih banyak tawa ringan dan pagi yang cerah buat kamu.">✨ Harapan 2027</button>
+      </div>
+      <div class="sticker-reveal-box" id="stickerRevealBox">
+        ✨ Pilih salah satu stiker di atas ya, mas!
+      </div>
+
+      <div style="text-align:center;">
+        <button class="btn-main btn-sky" id="turnPageBtn">turn the page ➡️</button>
+      </div>
+    </section>
+
+    <!-- 05. CHAPTER TWO — STILL MY FAVORITE PERSON -->
+    <section class="chapter-section" id="ch2">
+      <div class="chapter-kicker">Chapter Two</div>
+      <h2 class="chapter-heading">Still My Favorite Person 💌</h2>
+      <p style="color:var(--ink-soft);margin-bottom:14px;">Ada surat yang aku selipkan di dalam saku scrapbook ini khusus buat kamu, mas sayang.</p>
+
+      <div class="pocket-container">
+        <div style="font-size:2.4rem;margin-bottom:6px;">✉️🎀</div>
+        <p style="font-family:'Fredoka',sans-serif;font-size:1.05rem;margin-bottom:12px;">
+          Surat Pribadi untuk Mas Dipta
+        </p>
+        <button class="btn-main" id="toggleMainLetterBtn">buka amplop surat 💌</button>
+
+        <article class="letter-paper" id="mainLetterPaper">
+          <p class="handwriting" style="font-size:1.55rem;color:#d94e7a;font-weight:700;">Untuk mas sayang, Dipta,</p>
+
+          <p>
+            Nggak kerasa ya, kita udah sampai di penghujung tahun lagi. Kalau aku flashback ke belakang, aku selalu bersyukur banget pernah dipertemukan sama kamu. Dari sekian banyak orang di dunia ini, ketemu dan bisa jalan bareng kamu adalah salah satu hal terbaik yang pernah terjadi di hidupku.
+          </p>
+
+          <p>
+            Aku seneng banget karena sampai hari ini kita masih sama-sama. Kamu itu orang yang luar biasa dan selalu punya tempat paling spesial di hatiku. Aku bangga banget sama kamu, mas—bangga sama cara kamu bertahan, cara kamu peduli, dan semua usaha yang udah kamu lakuin sejauh ini. Kehadiran kamu di hidupku bener-bener berarti, bahkan hal-hal paling kecil yang kamu lakuin pun selalu aku hargai dan bikin hari-hariku jauh lebih hangat.
+          </p>
+
+          <div class="jealousy-callout">
+            <strong>Catatan kecil yang agak penting (hehe):</strong><br>
+            Jujur, aku kadang cemburu sama Bayam. Bayam tinggal jadi hamster lucu, guling-guling dikit, langsung disayang Papa. Aku harus gimana lagi coba? Kayaknya aku harus ikut-ikutan masuk kandang biar diperhatiin juga. Tapi ya gimana… aku juga sayang banget sama anak kecil itu. 🐹💛
+          </div>
+
+          <p>
+            Di tahun 2027 nanti, aku berharap kita bisa bikin lebih banyak lagi kenangan bareng. Aku pengen kita terus bertumbuh, makin saling ngerti satu sama lain, dan tetap saling genggam apa pun yang ada di depan kita nanti.
+          </p>
+
+          <p style="font-weight:700;color:#4a90e2;">
+            Kalau ada satu hal yang aku harapkan di tahun baru ini, aku cuma ingin masih punya banyak kesempatan buat menjalani hari-hari berikutnya sama kamu.
+          </p>
+
+          <p class="handwriting" style="font-size:1.5rem;text-align:right;color:#d94e7a;margin-bottom:0;">
+            Sayang kamu selalu,<br>aku 🤍
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. CHAPTER THREE — OUR LITTLE SCRAPBOOK -->
+    <section class="chapter-section" id="ch3">
+      <div class="chapter-kicker">Chapter Three</div>
+      <h2 class="chapter-heading">Our Little Scrapbook 📒</h2>
+      <p style="color:var(--ink-soft);margin-bottom:14px;">Buku tempel kecil buatan tangan berisi potongan cerita kita bertiga.</p>
+
+      <!-- Closed Cover -->
+      <div class="scrapbook-closed-cover" id="scrapbookCover">
+        <div class="washi-tape"></div>
+        <div class="washi-tape right"></div>
+        <div style="font-size:2.8rem;margin-bottom:8px;">📔✨🐾</div>
+        <h3 style="font-size:1.5rem;color:#5b4678;margin-bottom:6px;">Our Sunny Little Scrapbook</h3>
+        <p style="color:#6d5b87;font-size:0.95rem;margin-bottom:14px;">Papa • Paphu • Bayam</p>
+        <span class="btn-main btn-sky">klik untuk buka buku 📖</span>
+      </div>
+
+      <!-- Open Book -->
+      <div class="scrapbook-open-book" id="scrapbookBook">
+        <div class="scrap-page-header">
+          <span class="handwriting" id="scrapPageIndicator" style="font-size:1.4rem;font-weight:700;color:#8a6400;">Page 1 of 5</span>
+          <button class="btn-pill-sm" id="closeScrapbookBtn">Tutup Buku 📕</button>
+        </div>
+
+        <div id="scrapPageContent"></div>
+
+        <div class="scrap-controls">
+          <button class="btn-pill-sm" id="prevScrapPage">⬅️ Halaman Sebelumnya</button>
+          <button class="btn-pill-sm active" id="nextScrapPage">Halaman Berikutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CHAPTER FOUR — BAYAM'S LITTLE WORLD -->
+    <section class="chapter-section" id="ch4">
+      <div class="chapter-kicker">Chapter Four</div>
+      <h2 class="chapter-heading">Bayam's Little World 🐹</h2>
+      <p style="color:var(--ink-soft);margin-bottom:14px;">Klik Bayam atau barang-barang di kamarnya buat lihat reaksinya!</p>
+
+      <div class="bayam-habitat">
+        <div class="speech-bubble" id="bayamSpeech">"paphu, papa lagi sibuk nggak?"</div>
+
+        <div class="bayam-stage-box">
+          <svg class="bayam-character" id="bayamInteractiveSvg" viewBox="0 0 140 140" role="button" tabindex="0" aria-label="Bayam the hamster">
+            <!-- Little paws -->
+            <ellipse cx="48" cy="118" rx="11" ry="7" fill="#ffb8c9"/>
+            <ellipse cx="92" cy="118" rx="11" ry="7" fill="#ffb8c9"/>
+            <!-- Chubby body -->
+            <ellipse cx="70" cy="84" rx="44" ry="40" fill="#fff6e8" stroke="#e2b47d" stroke-width="3"/>
+            <!-- Caramel patches -->
+            <path d="M30 68 Q70 42 110 68 Q102 38 70 38 Q38 38 30 68 Z" fill="#f3c68f"/>
+            <!-- Ears -->
+            <circle cx="38" cy="42" r="15" fill="#f3c68f" stroke="#d99b52" stroke-width="3"/>
+            <circle cx="38" cy="42" r="8" fill="#ffb8c9"/>
+            <circle cx="102" cy="42" r="15" fill="#f3c68f" stroke="#d99b52" stroke-width="3"/>
+            <circle cx="102" cy="42" r="8" fill="#ffb8c9"/>
+            <!-- Eyes -->
+            <g id="bayamEyes">
+              <circle cx="53" cy="74" r="5.5" fill="#2d2936"/>
+              <circle cx="55" cy="72" r="2" fill="#fff"/>
+              <circle cx="87" cy="74" r="5.5" fill="#2d2936"/>
+              <circle cx="89" cy="72" r="2" fill="#fff"/>
+            </g>
+            <!-- Blush cheeks -->
+            <ellipse cx="43" cy="84" rx="8" ry="5" fill="#ff9ebb" opacity="0.75"/>
+            <ellipse cx="97" cy="84" rx="8" ry="5" fill="#ff9ebb" opacity="0.75"/>
+            <!-- Nose & smile -->
+            <ellipse cx="70" cy="82" rx="5" ry="3.5" fill="#ff758f"/>
+            <path d="M63 88 Q70 94 77 88" fill="none" stroke="#5a4638" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Little hands -->
+            <ellipse cx="46" cy="96" rx="7" ry="5" fill="#ffd1dc"/>
+            <ellipse cx="94" cy="96" rx="7" ry="5" fill="#ffd1dc"/>
+          </svg>
+          <div class="blanket-overlay" id="bayamBlanket">💤 Zzz... Selimut</div>
+        </div>
+
+        <div class="habitat-actions">
+          <button class="toy-btn" data-bayam="food">🌻 Food Bowl</button>
+          <button class="toy-btn" data-bayam="house">🏠 Little House</button>
+          <button class="toy-btn" data-bayam="blanket">🛏️ Blanket</button>
+          <button class="toy-btn" data-bayam="toy">🎡 Wheel Toy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. CHAPTER FIVE — A LETTER FROM BAYAM TO PAPA -->
+    <section class="chapter-section" id="ch5">
+      <div class="chapter-kicker">Chapter Five</div>
+      <h2 class="chapter-heading">A Letter From Bayam to Papa 🐾</h2>
+
+      <div class="paw-envelope">
+        <div style="font-size:2.2rem;">🐾✉️🐹</div>
+        <p style="font-family:'Fredoka',sans-serif;font-size:1.05rem;margin:6px 0 12px;">
+          Surat Khusus dari Anak Papa dan Paphu
+        </p>
+        <button class="btn-main btn-sky" id="toggleBayamLetterBtn">buka surat dari bayam 🐾</button>
+
+        <article class="bayam-letter-body" id="bayamLetterBody">
+          <p class="handwriting" style="font-size:1.55rem;color:#c98200;font-weight:700;">Halo Papa Dipta! Ini Bayam! 🐹✨</p>
+
+          <p>
+            Papa, Bayam mau nulis surat buat Papa sebelum tahunnya ganti. Bayam seneng banget punya Papa sama Paphu. Makasih ya Papa udah mau rawat Bayam, kasih makan enak, sama selalu sayang sama Bayam setiap hari. Bayam ngerasa beruntung banget punya keluarga kecil kayak kita!
+          </p>
+
+          <p>
+            Makasih juga buat Paphu yang udah ikut jagain Bayam tiap hari (walau Paphu suka iri kalau Bayam dipeluk Papa duluan, hehe). Bayam bangga banget punya Papa yang baik dan penyayang kayak Papa.
+          </p>
+
+          <p style="background:#fff9db;padding:12px 14px;border-radius:14px;border-left:4px solid #f0b938;">
+            <strong>Pesan penting dari Bayam buat Papa:</strong><br>
+            Papa, jangan lupa Bayam kalau udah tahun 2027. Bayam masih anak Papa, bukan hamster tetangga. Bayam kadang cemburu kalau Papa sama Paphu ngobrol lama banget, Bayam juga mau ikut!
+          </p>
+
+          <p>
+            Kalau Papa capek, istirahat dulu ya. Bayam sama Paphu bisa nunggu kok. Bayam cuma mau Papa selalu bahagia, dan Bayam berharap Papa sama Paphu terus saling sayang terus-terusan.
+          </p>
+
+          <p>
+            Di tahun baru nanti, Bayam mau kita bertiga punya banyak waktu bersama. Bayam janji bakal tetep jadi anak Papa dan Paphu yang paling lucu, gembul, dan bikin Papa sama Paphu gemes!
+          </p>
+
+          <p style="font-weight:700;color:#d94e7a;margin-bottom:0;">
+            Bayam sayang Papa. Bayam sayang Paphu. Makasih udah jadi rumah buat Bayam. 🐾💛
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09. CHAPTER SIX — MINI GAME: CATCH THE HAPPINESS -->
+    <section class="chapter-section" id="ch6">
+      <div class="chapter-kicker">Chapter Six • Play Time!</div>
+      <h2 class="chapter-heading">Mini Game: Catch the Happiness! 🧺✨</h2>
+      <p style="color:var(--ink-soft);margin-bottom:12px;">
+        Bantu Bayam menangkap bintang, hati, dan matahari selama 30 detik! Hindari awan ngantuk ☁️ ya!
+      </p>
+
+      <div class="game-wrapper">
+        <div class="game-hud">
+          <span>⭐ Score: <strong id="gameScore">0</strong></span>
+          <span>⏱️ Time: <strong id="gameTimer">30</strong>s</span>
+          <button class="btn-pill-sm" id="sfxToggleBtn">🔊 SFX: ON</button>
+        </div>
+
+        <canvas id="gameCanvas" width="680" height="330"></canvas>
+
+        <!-- Start / End Overlay -->
+        <div class="game-overlay" id="gameOverlay">
+          <div style="font-size:2.5rem;margin-bottom:6px;">🐹🧺☀️</div>
+          <h3 id="gameOverlayTitle" style="font-size:1.4rem;color:var(--accent-blue);margin-bottom:6px;">
+            Ready to Catch Happiness?
+          </h3>
+          <p id="gameOverlaySub" style="color:var(--ink-soft);font-size:0.94rem;max-width:360px;margin-bottom:12px;">
+            Geser keranjang pakai jari (Sentuh) atau tombol panah kiri/kanan di keyboard!
+          </p>
+          <div id="gameBadgeArea"></div>
+          <button class="btn-main" id="startGameBtn">Start Game 🎮</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CHAPTER SEVEN — FOR YOUR HARD DAYS -->
+    <section class="chapter-section" id="ch7">
+      <div class="chapter-kicker">Chapter Seven</div>
+      <h2 class="chapter-heading">For Your Hard Days 🌤️🌻</h2>
+
+      <div class="garden-serenity">
+        <p style="margin-bottom:14px;">
+          Aku bangga banget sama kamu, mas. Aku tahu perjalanan yang kamu lewati sekarang nggak selalu mudah. Mungkin masih ada hari-hari yang berat, mungkin masih ada hal-hal yang harus kamu hadapi. Tapi aku harap kamu nggak lupa kalau kamu sudah melewati banyak hal sampai sejauh ini.
+        </p>
+
+        <p style="margin-bottom:14px;">
+          Aku berharap 2027 jadi tahun yang lebih baik buat kamu. Semoga kesehatan kamu semakin membaik, semoga ada lebih banyak hari yang terasa ringan, dan semoga kamu bisa kembali menikmati banyak hal yang kamu suka.
+        </p>
+
+        <p style="margin-bottom:16px;font-weight:700;color:#3d7ec7;">
+          Kamu nggak harus selalu kuat. Kalau capek, istirahat. Kalau butuh waktu, ambil waktumu. Aku tetap bangga sama kamu.
+        </p>
+
+        <div style="background:#fff;border-radius:18px;padding:16px;border:1.5px solid #d6ecff;margin-bottom:16px;">
+          <p style="margin-bottom:10px;">
+            Aku pengen kita hidup lebih lama lagi, sayang. Masih banyak cerita yang belum kita punya. Masih banyak hal sederhana yang pengen aku lakuin sama kamu. Aku pengen kita punya waktu yang panjang buat saling nemenin, saling jagain, dan ngerawat Bayam bareng-bareng.
+          </p>
+          <p style="margin-bottom:0;">
+            Aku pengen suatu hari nanti kita bisa melihat kembali perjalanan ini dan bersyukur karena masih punya banyak kesempatan buat tertawa bersama.
+          </p>
+        </div>
+
+        <div style="background:#fff9e2;border-radius:16px;padding:14px 16px;border:1.5px dashed #f3c669;margin-bottom:16px;">
+          <strong>🐹 Pesan kecil dari Bayam:</strong><br>
+          "Papa, Bayam bangga banget punya Papa. Papa nggak harus selalu kuat, ya. Bayam cuma mau Papa bahagia dan punya banyak hari baik. Bayam masih mau nemenin Papa lama-lama."
+        </div>
+
+        <div class="flower-row" id="gardenFlowers" aria-hidden="true">
+          <span class="flower-item">🌱</span>
+          <span class="flower-item">🌷</span>
+          <span class="flower-item">🌻</span>
+          <span class="flower-item">🌼</span>
+          <span class="flower-item">🌸</span>
+        </div>
+
+        <div style="text-align:center;margin-top:12px;">
+          <button class="btn-main" id="sendSunshineBtn" style="background:linear-gradient(135deg,#f7b733,#fc4a1a);">
+            send papa some sunshine ☀️
+          </button>
+        </div>
+
+        <div class="sunshine-toast" id="sunshineToast">
+          ☀️ "you deserve more sunny days, mas." 🌻
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CHAPTER EIGHT — OUR 2027 WISH LIST -->
+    <section class="chapter-section" id="ch8">
+      <div class="chapter-kicker">Chapter Eight</div>
+      <h2 class="chapter-heading">Little Things Waiting For Us in 2027 ✨</h2>
+      <p style="color:var(--ink-soft);margin-bottom:10px;">Klik untuk mencentang harapan-harapan kecil kita di tahun baru:</p>
+
+      <div class="wishlist-grid" id="wishlistGrid"></div>
+
+      <div class="wishlist-complete-banner" id="wishlistBanner">
+        🌟 "look at all the beautiful little things waiting for us." 🌟
+      </div>
+    </section>
+
+    <!-- 12. CHAPTER NINE — HELLO, 2027! -->
+    <section class="chapter-section" id="ch9">
+      <div class="chapter-kicker">Chapter Nine • Celebration</div>
+      <h2 class="chapter-heading">Hello, 2027! 🎉🎈</h2>
+
+      <div class="celebration-stage">
+        <div style="font-size:2.2rem;margin-bottom:6px;">🌅🎈🦋✨🎆</div>
+        <h3 id="celebHeadline" style="font-size:1.75rem;color:#3d7ec7;margin-bottom:6px;">HELLO, 2027!</h3>
+        <p style="color:var(--ink);font-weight:600;max-width:460px;margin:0 auto 12px;">
+          may this year be kinder, brighter, and full of beautiful little moments.
+        </p>
+
+        <div class="countdown-boxes" id="countdownBoxes">
+          <div class="cd-unit"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+        <p id="countdownStatusNote" style="font-size:0.84rem;color:var(--ink-soft);margin-bottom:12px;"></p>
+
+        <button class="btn-pill-sm active" id="launchFireworksBtn">🎆 Nyalakan Kembang Api Pastel!</button>
+
+        <div>
+          <button class="gift-box-btn" id="openGiftBoxBtn">
+            <span style="font-size:2rem;display:block;">🎁</span>
+            <strong style="font-family:'Fredoka',sans-serif;color:#785100;">Buka Kotak Kejutan 2027</strong>
+          </button>
+        </div>
+
+        <div class="gift-reveal-card" id="giftRevealCard">
+          <p class="handwriting" style="font-size:1.55rem;color:#d94e7a;font-weight:700;margin-bottom:6px;">
+            Kejutan Kecil Buat Mas Sayang 🤍
+          </p>
+          <p style="margin-bottom:0;">
+            Selamat tahun baru 2027, mas Dipta! Apa pun yang nanti kita temui di 365 hari ke depan, ingat ya: kamu selalu punya aku dan Bayam di tim kamu. Terima kasih sudah jadi rumah yang paling nyaman buat aku pulang.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FINAL CHAPTER — STILL YOU, STILL US -->
+    <section class="chapter-section" id="ch10" style="text-align:center;">
+      <div class="chapter-kicker">Final Chapter</div>
+      <h2 class="chapter-heading">Still You, Still Us 🤍</h2>
+
+      <!-- Cute Family SVG Illustration: Aku, Dipta, and Bayam -->
+      <div class="family-illustration">
+        <svg viewBox="0 0 360 175" width="100%" style="max-width:360px;height:auto;" aria-label="Our little family: Aku, Mas Dipta, and Bayam">
+          <!-- Sun & clouds -->
+          <circle cx="315" cy="34" r="20" fill="#ffd95a"/>
+          <ellipse cx="62" cy="34" rx="26" ry="11" fill="#fff" opacity="0.9"/>
+          <ellipse cx="78" cy="30" rx="18" ry="10" fill="#fff" opacity="0.9"/>
+          <!-- Boyfriend 1 (Aku - Left) -->
+          <rect x="86" y="92" width="48" height="58" rx="18" fill="#7ec8f8"/>
+          <circle cx="110" cy="68" r="24" fill="#ffe0c8"/>
+          <path d="M86 64 Q110 36 134 64 Q130 44 110 44 Q90 44 86 64 Z" fill="#3a3342"/>
+          <circle cx="102" cy="68" r="3" fill="#2d2936"/>
+          <circle cx="118" cy="68" r="3" fill="#2d2936"/>
+          <path d="M105 76 Q110 81 115 76" fill="none" stroke="#2d2936" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="110" y="164" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" fill="#3c3a47" font-weight="600">Aku (Paphu)</text>
+
+          <!-- Boyfriend 2 (Mas Dipta - Right) -->
+          <rect x="226" y="92" width="48" height="58" rx="18" fill="#ffb3c6"/>
+          <circle cx="250" cy="68" r="24" fill="#ffe0c8"/>
+          <path d="M226 64 Q250 36 274 64 Q270 44 250 44 Q230 44 226 64 Z" fill="#2c2633"/>
+          <circle cx="242" cy="68" r="3" fill="#2d2936"/>
+          <circle cx="258" cy="68" r="3" fill="#2d2936"/>
+          <path d="M245 76 Q250 81 255 76" fill="none" stroke="#2d2936" stroke-width="2.2" stroke-linecap="round"/>
+          <text x="250" y="164" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" fill="#3c3a47" font-weight="600">Mas Dipta (Papa)</text>
+
+          <!-- Floating Heart Between Them -->
+          <text x="180" y="64" text-anchor="middle" font-size="22">💖</text>
+
+          <!-- Bayam in the Center -->
+          <ellipse cx="180" cy="126" rx="24" ry="22" fill="#fff6e8" stroke="#e2b47d" stroke-width="2.5"/>
+          <circle cx="163" cy="108" r="8" fill="#f3c68f"/>
+          <circle cx="197" cy="108" r="8" fill="#f3c68f"/>
+          <circle cx="172" cy="122" r="3" fill="#2d2936"/>
+          <circle cx="188" cy="122" r="3" fill="#2d2936"/>
+          <ellipse cx="180" cy="127" rx="3" ry="2" fill="#ff758f"/>
+          <text x="180" y="164" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" fill="#8a6400" font-weight="700">Bayam 🐹</text>
+        </svg>
+      </div>
+
+      <div style="max-width:560px;margin:0 auto 22px;text-align:center;">
+        <p style="margin-bottom:12px;">another year has passed.</p>
+        <p style="margin-bottom:12px;font-weight:700;color:var(--accent-blue);">
+          and somehow, after everything, i still want more days with you.
+        </p>
+        <p style="margin-bottom:12px;">
+          i hope this year gives you more reasons to smile, more peaceful days, more happiness, and more moments to be proud of yourself.
+        </p>
+        <p style="margin-bottom:12px;">thank you for being part of my life.</p>
+        <p style="margin-bottom:12px;">
+          i hope we get to live a long, happy life together. i still want to make memories with you, take care of our little family, and watch Bayam grow with us.
+        </p>
+        <p style="margin-bottom:12px;">we still have so many stories to write.</p>
+        <p style="margin-bottom:6px;font-weight:700;color:#d94e7a;">happy new year, mas sayang.</p>
+        <p style="font-size:1.15rem;font-weight:800;color:var(--accent-blue);">a brighter year, still us.</p>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#fff5cc,#ffe3ee);padding:16px 22px;border-radius:20px;display:inline-block;border:2px solid #fff;margin-bottom:20px;">
+        <span style="font-family:'Fredoka',sans-serif;font-size:1.25rem;font-weight:700;color:#5b4678;letter-spacing:1px;">
+          ✨ THE NEXT CHAPTER IS OURS. ✨
+        </span>
+      </div>
+
+      <div>
+        <button class="btn-main btn-sky" id="restartStoryBtn">read our story again 🔄</button>
+      </div>
+    </section>
+  </main>
+
+<script>
+  /* =========================================================
+     HELPER: FLOATING HEARTS / CONFETTI BURST
+  ========================================================== */
+  function spawnBurst(emojis = ['💖', '✨', '☀️', '🌸'], count = 12, originX = window.innerWidth / 2, originY = window.innerHeight * 0.6) {
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'floating-particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      const offsetX = (Math.random() - 0.5) * 240;
+      const offsetY = (Math.random() - 0.5) * 80;
+      el.style.left = Math.max(12, Math.min(window.innerWidth - 36, originX + offsetX)) + 'px';
+      el.style.top = Math.max(60, Math.min(window.innerHeight - 40, originY + offsetY)) + 'px';
+      el.style.animationDuration = (1.6 + Math.random() * 1.1) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2700);
+    }
+  }
+
+  /* =========================================================
+     WEB AUDIO GENTLE INSTRUMENTAL SYNTH & SFX (NO AUTOPLAY)
+  ========================================================== */
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimer = null;
+  let masterVol = 0.4;
+  let sfxEnabled = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playSoftNote(freq, duration = 1.4, type = 'sine', gainScale = 0.14) {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, masterVol * gainScale), now + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.05);
+  }
+
+  function playSfx(kind = 'pop') {
+    if (!sfxEnabled) return;
+    ensureAudio();
+    if (kind === 'pop') playSoftNote(587.33, 0.22, 'triangle', 0.16);
+    if (kind === 'catch') {
+      playSoftNote(659.25, 0.18, 'sine', 0.18);
+      setTimeout(() => playSoftNote(880, 0.25, 'sine', 0.18), 70);
+    }
+    if (kind === 'cloud') playSoftNote(220, 0.28, 'sine', 0.14);
+  }
+
+  const dreamyNotes = [329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 349.23, 440.00];
+  let noteIdx = 0;
+
+  function toggleAmbientMusic() {
+    ensureAudio();
+    const btn = document.getElementById('synthToggleBtn');
+    if (musicPlaying) {
+      musicPlaying = false;
+      clearInterval(musicTimer);
+      btn.textContent = '🎵 Play';
+      btn.classList.remove('active');
+    } else {
+      musicPlaying = true;
+      btn.textContent = '⏸️ Pause';
+      btn.classList.add('active');
+      playSoftNote(dreamyNotes[noteIdx % dreamyNotes.length], 1.8);
+      noteIdx++;
+      musicTimer = setInterval(() => {
+        if (!musicPlaying) return;
+        playSoftNote(dreamyNotes[noteIdx % dreamyNotes.length], 1.8);
+        noteIdx++;
+      }, 1150);
+    }
+  }
+
+  document.getElementById('synthToggleBtn').addEventListener('click', toggleAmbientMusic);
+  document.getElementById('volControl').addEventListener('input', (e) => {
+    masterVol = parseFloat(e.target.value);
+  });
+
+  const spotifyDrawer = document.getElementById('spotifyDrawer');
+  document.getElementById('spotifyDrawerBtn').addEventListener('click', () => {
+    spotifyDrawer.classList.toggle('open');
+  });
+  document.getElementById('closeSpotifyBtn').addEventListener('click', () => {
+    spotifyDrawer.classList.remove('open');
+  });
+
+  /* =========================================================
+     03. OPENING SCREEN INTERACTION
+  ========================================================== */
+  const startJourneyBtn = document.getElementById('startJourneyBtn');
+  const heroEnvelope = document.getElementById('heroEnvelope');
+  const bayamOpening = document.getElementById('bayamOpening');
+  const openingScreen = document.getElementById('opening-screen');
+  const storybookMain = document.getElementById('storybook-main');
+
+  function openStorybookExperience() {
+    playSfx('catch');
+    heroEnvelope.classList.add('opened');
+    bayamOpening.classList.add('excited');
+    spawnBurst(['💖', '☀️', '🐹', '✨', '🌸'], 18);
+
+    setTimeout(() => {
+      openingScreen.classList.add('hidden-story');
+      storybookMain.classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateScrollProgress();
+    }, 950);
+  }
+
+  startJourneyBtn.addEventListener('click', openStorybookExperience);
+  document.getElementById('openingEnvelopeWrap').addEventListener('click', openStorybookExperience);
+
+  /* Reading Progress Bar */
+  function updateScrollProgress() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+    document.getElementById('progressBar').style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+  /* =========================================================
+     04. CHAPTER ONE — CALENDAR FLIP & DATE STICKERS
+  ========================================================== */
+  let is2027Page = false;
+  const ch1Calendar = document.getElementById('ch1Calendar');
+  const ch1Sun = document.getElementById('ch1Sun');
+  const calHeader = document.getElementById('calHeader');
+  const calYearText = document.getElementById('calYearText');
+  const calCaptionText = document.getElementById('calCaptionText');
+  const turnPageBtn = document.getElementById('turnPageBtn');
+
+  turnPageBtn.addEventListener('click', () => {
+    playSfx('catch');
+    ch1Calendar.classList.add('flipping');
+    setTimeout(() => {
+      is2027Page = !is2027Page;
+      if (is2027Page) {
+        calHeader.textContent = 'JANUARY 1';
+        calHeader.classList.add('year-2027');
+        calYearText.textContent = '2027';
+        calCaptionText.textContent = 'babak baru kita dimulai ☀️';
+        ch1Sun.classList.add('risen');
+        turnPageBtn.textContent = 'lihat 2026 lagi ↩️';
+        spawnBurst(['☀️', '✨', '💛'], 10);
+      } else {
+        calHeader.textContent = 'DECEMBER 31';
+        calHeader.classList.remove('year-2027');
+        calYearText.textContent = '2026';
+        calCaptionText.textContent = 'halaman terakhir tahun ini';
+        ch1Sun.classList.remove('risen');
+        turnPageBtn.textContent = 'turn the page ➡️';
+      }
+      ch1Calendar.classList.remove('flipping');
+    }, 260);
+  });
+
+  document.querySelectorAll('.sticker-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playSfx('pop');
+      document.getElementById('stickerRevealBox').textContent = btn.dataset.msg;
+      spawnBurst(['✨', '💛'], 6);
+    });
+  });
+
+  /* =========================================================
+     05. CHAPTER TWO — MAIN LETTER UNFOLD
+  ========================================================== */
+  const toggleMainLetterBtn = document.getElementById('toggleMainLetterBtn');
+  const mainLetterPaper = document.getElementById('mainLetterPaper');
+
+  toggleMainLetterBtn.addEventListener('click', () => {
+    playSfx('pop');
+    const isOpen = mainLetterPaper.classList.toggle('open');
+    toggleMainLetterBtn.textContent = isOpen ? 'lipat kembali suratnya 💌' : 'buka amplop surat 💌';
+    if (isOpen) spawnBurst(['💖', '🤍', '✨'], 12);
+  });
+
+  /* =========================================================
+     06. CHAPTER THREE — INTERACTIVE DIGITAL SCRAPBOOK
+  ========================================================== */
+  const scrapbookPages = [
+    {
+      title: 'Page 1 — Little Things About Us ☕🤍',
+      html: `
+        <div class="scrap-grid">
+          <div class="sticky-note">
+            <strong>Hal-hal kecil yang aku suka:</strong><br>
+            Cara kamu cerita hal random, cara kamu perhatian tanpa banyak omong, dan rasa nyaman tiap lagi sama kamu.
+          </div>
+          <div class="sticky-note pink">
+            <strong>Favorite Vibe:</strong><br>
+            Nggak perlu tempat mewah—asal ngobrol bareng kamu aja rasanya udah cukup banget buat aku.
+          </div>
+        </div>
+        <div class="folded-note" onclick="this.classList.toggle('unfolded')">
+          📎 <strong>Klik catatan lipat ini!</strong>
+          <div class="folded-secret">Rahasia kecil: Aku selalu senyum-senyum sendiri tiap habis chat atau ketemu kamu. 🤍</div>
+        </div>
+      `
+    },
+    {
+      title: 'Page 2 — Our Silly Moments 🤪😂',
+      html: `
+        <div class="scrap-grid">
+          <div class="sticky-note blue">
+            <strong>Random Humor:</strong><br>
+            Ketawa gara-gara hal receh yang orang lain belum tentu paham, tapi buat kita lucu banget.
+          </div>
+          <div class="sticky-note">
+            <strong>Mood Booster:</strong><br>
+            Kalau lagi capek, denger suara kamu atau lihat tingkah random kamu langsung bikin baterai keisi lagi.
+          </div>
+        </div>
+        <div class="folded-note" onclick="this.classList.toggle('unfolded')">
+          🏷️ <strong>Klik stiker rahasia ini!</strong>
+          <div class="folded-secret">Fun fact: Kamu tetap orang paling gemesin versi aku, bahkan pas lagi ngantuk! 😴✨</div>
+        </div>
+      `
+    },
+    {
+      title: 'Page 3 — A Little Jealousy 🐹💢',
+      html: `
+        <div class="scrap-grid">
+          <div class="sticky-note pink">
+            <strong>Kompetitor Terberat:</strong><br>
+            Nama: Bayam.<br>
+            Keahlian: Tidur, makan kuaci, dan langsung dapet perhatian penuh dari Papa Dipta.
+          </div>
+          <div class="sticky-note lav">
+            <strong>Protes Paphu:</strong><br>
+            Paphu udah usaha maksimal, Bayam tinggal kedip-kedip doang langsung disayang. Nggak adil! 😭😂
+          </div>
+        </div>
+        <div class="folded-note" onclick="this.classList.toggle('unfolded')">
+          🐾 <strong>Buka pembelaan Bayam!</strong>
+          <div class="folded-secret">"Bukan salah Bayam kalau Bayam gemes, Paphu! Papa sayang kita berdua kok!" — Bayam 🐹</div>
+        </div>
+      `
+    },
+    {
+      title: 'Page 4 — Our Little Family 🏡💛',
+      html: `
+        <div class="scrap-grid">
+          <div class="sticky-note blue">
+            <strong>Papa (Mas Dipta) & Paphu (Aku):</strong><br>
+            Dua orang yang saling belajar, saling jaga, dan sama-sama sayang sama satu bola bulu kecil.
+          </div>
+          <div class="sticky-note">
+            <strong>Bayam (Anak Papa & Paphu):</strong><br>
+            Anggota paling kecil yang selalu berhasil bikin suasana rumah jadi makin hidup dan hangat.
+          </div>
+        </div>
+        <div class="folded-note" onclick="this.classList.toggle('unfolded')">
+          💌 <strong>Klik saku kartu keluarga!</strong>
+          <div class="folded-secret">Tim kecil terbaik: Papa Dipta + Paphu + Bayam = Rumah paling hangat. ☀️</div>
+        </div>
+      `
+    },
+    {
+      title: 'Page 5 — Things I Wish For 2027 🌟',
+      html: `
+        <div class="scrap-grid">
+          <div class="sticky-note lav">
+            <strong>Harapan Pertama:</strong><br>
+            Semoga mas sayang selalu sehat, hari-harinya makin ringan, dan makin sering ketawa lepas.
+          </div>
+          <div class="sticky-note pink">
+            <strong>Harapan Kita:</strong><br>
+            Semoga di 2027 kita makin kompak, makin sabar, dan punya banyak pagi cerah bareng-bareng.
+          </div>
+        </div>
+        <div class="folded-note" onclick="this.classList.toggle('unfolded')">
+          🎁 <strong>Klik harapan tersembunyi!</strong>
+          <div class="folded-secret">Semoga kita masih terus ngerayain tahun-tahun berikutnya bareng ya, mas sayang. 🤍</div>
+        </div>
+      `
+    }
+  ];
+
+  let currentScrapIdx = 0;
+  const scrapbookCover = document.getElementById('scrapbookCover');
+  const scrapbookBook = document.getElementById('scrapbookBook');
+  const scrapPageIndicator = document.getElementById('scrapPageIndicator');
+  const scrapPageContent = document.getElementById('scrapPageContent');
+
+  function renderScrapPage() {
+    const page = scrapbookPages[currentScrapIdx];
+    scrapPageIndicator.textContent = `${page.title} (${currentScrapIdx + 1}/5)`;
+    scrapPageContent.innerHTML = page.html;
+  }
+
+  scrapbookCover.addEventListener('click', () => {
+    playSfx('catch');
+    scrapbookCover.style.display = 'none';
+    scrapbookBook.classList.add('active');
+    renderScrapPage();
+    spawnBurst(['📒', '✨', '🌸'], 10);
+  });
+
+  document.getElementById('closeScrapbookBtn').addEventListener('click', () => {
+    playSfx('pop');
+    scrapbookBook.classList.remove('active');
+    scrapbookCover.style.display = 'block';
+  });
+
+  document.getElementById('prevScrapPage').addEventListener('click', () => {
+    playSfx('pop');
+    currentScrapIdx = (currentScrapIdx - 1 + scrapbookPages.length) % scrapbookPages.length;
+    renderScrapPage();
+  });
+
+  document.getElementById('nextScrapPage').addEventListener('click', () => {
+    playSfx('pop');
+    currentScrapIdx = (currentScrapIdx + 1) % scrapbookPages.length;
+    renderScrapPage();
+  });
+
+  /* =========================================================
+     07. CHAPTER FOUR — BAYAM'S LITTLE WORLD
+  ========================================================== */
+  const bayamSvg = document.getElementById('bayamInteractiveSvg');
+  const bayamSpeech = document.getElementById('bayamSpeech');
+  const bayamBlanket = document.getElementById('bayamBlanket');
+  const bayamEyes = document.getElementById('bayamEyes');
+
+  const bayamQuotes = [
+    '"papa, bayam mau makan!"',
+    '"paphu, papa lagi sibuk nggak?"',
+    '"bayam mau diperhatiin juga!"',
+    '"papa jangan kerja capek-capek ya, main sama bayam dulu!"',
+    '"bayam sayang papa sama paphu!"'
+  ];
+
+  function resetBayamState() {
+    bayamSvg.classList.remove('walk', 'excited', 'sleep', 'peek');
+    bayamBlanket.classList.remove('visible');
+    bayamEyes.style.opacity = '1';
+  }
+
+  bayamSvg.addEventListener('click', () => {
+    playSfx('catch');
+    resetBayamState();
+    void bayamSvg.offsetWidth;
+    bayamSvg.classList.add('walk');
+    bayamSpeech.textContent = bayamQuotes[Math.floor(Math.random() * bayamQuotes.length)];
+    spawnBurst(['🐾', '💛', '🐹'], 8);
+  });
+
+  document.querySelectorAll('.toy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      playSfx('pop');
+      resetBayamState();
+      void bayamSvg.offsetWidth;
+      const action = btn.dataset.bayam;
+      if (action === 'food') {
+        bayamSvg.classList.add('excited');
+        bayamSpeech.textContent = '"yeay kuaci! papa, bayam mau makan banyak!" 🌻';
+        spawnBurst(['🌻', '💛'], 8);
+      } else if (action === 'house') {
+        bayamSvg.classList.add('peek');
+        bayamSpeech.textContent = '"cilukba! bayam lagi ngintip papa sama paphu dari rumah!" 🏠';
+      } else if (action === 'blanket') {
+        bayamSvg.classList.add('sleep');
+        bayamBlanket.classList.add('visible');
+        bayamEyes.style.opacity = '0.25';
+        bayamSpeech.textContent = '"selimutnya anget... bayam bobo dulu ya papa..." 💤';
+      } else if (action === 'toy') {
+        bayamSvg.classList.add('walk');
+        bayamSpeech.textContent = '"wushhh! lihat papa, bayam lari kenceng banget!" 🎡';
+        spawnBurst(['✨', '🐾'], 8);
+      }
+    });
+  });
+
+  /* =========================================================
+     08. CHAPTER FIVE — BAYAM'S LETTER
+  ========================================================== */
+  const toggleBayamLetterBtn = document.getElementById('toggleBayamLetterBtn');
+  const bayamLetterBody = document.getElementById('bayamLetterBody');
+
+  toggleBayamLetterBtn.addEventListener('click', () => {
+    playSfx('pop');
+    const isOpen = bayamLetterBody.classList.toggle('open');
+    toggleBayamLetterBtn.textContent = isOpen ? 'tutup surat dari bayam 🐾' : 'buka surat dari bayam 🐾';
+    if (isOpen) spawnBurst(['🐾', '💛', '🐹'], 10);
+  });
+
+  /* =========================================================
+     09. CHAPTER SIX — MINI GAME: CATCH THE HAPPINESS
+  ========================================================== */
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const gameScoreEl = document.getElementById('gameScore');
+  const gameTimerEl = document.getElementById('gameTimer');
+  const gameOverlay = document.getElementById('gameOverlay');
+  const gameOverlayTitle = document.getElementById('gameOverlayTitle');
+  const gameOverlaySub = document.getElementById('gameOverlaySub');
+  const gameBadgeArea = document.getElementById('gameBadgeArea');
+  const startGameBtn = document.getElementById('startGameBtn');
+  const sfxToggleBtn = document.getElementById('sfxToggleBtn');
+
+  sfxToggleBtn.addEventListener('click', () => {
+    sfxEnabled = !sfxEnabled;
+    sfxToggleBtn.textContent = sfxEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+  });
+
+  let gameRunning = false;
+  let score = 0;
+  let timeLeft = 30;
+  let basketX = canvas.width / 2;
+  const basketW = 92;
+  const basketH = 34;
+  let items = [];
+  let countdownInterval = null;
+  let spawnInterval = null;
+  let animFrameId = null;
+
+  function setBasketFromClientX(clientX) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const x = (clientX - rect.left) * scaleX;
+    basketX = Math.max(basketW / 2, Math.min(canvas.width - basketW / 2, x));
+  }
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (gameRunning) setBasketFromClientX(e.clientX);
+  });
+  canvas.addEventListener('touchmove', (e) => {
+    if (gameRunning && e.touches[0]) {
+      setBasketFromClientX(e.touches[0].clientX);
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchstart', (e) => {
+    if (gameRunning && e.touches[0]) {
+      setBasketFromClientX(e.touches[0].clientX);
+    }
+  }, { passive: true });
+
+  window.addEventListener('keydown', (e) => {
+    if (!gameRunning) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a') {
+      basketX = Math.max(basketW / 2, basketX - 34);
+    } else if (e.key === 'ArrowRight' || e.key === 'd') {
+      basketX = Math.min(canvas.width - basketW / 2, basketX + 34);
+    }
+  });
+
+  function spawnFallingItem() {
+    const pool = [
+      { emoji: '⭐', points: 10, type: 'good' },
+      { emoji: '💖', points: 15, type: 'good' },
+      { emoji: '☀️', points: 20, type: 'good' },
+      { emoji: '☁️', points: 0, type: 'cloud' }
+    ];
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    items.push({
+      x: 30 + Math.random() * (canvas.width - 60),
+      y: -24,
+      speed: 2.6 + Math.random() * 2.2,
+      ...pick
+    });
+  }
+
+  function drawGameScene() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Bayam cheering in the garden corner
+    ctx.font = '34px serif';
+    ctx.fillText('🐹', 24, canvas.height - 26);
+    ctx.font = '20px serif';
+    ctx.fillText('🌷', 72, canvas.height - 22);
+    ctx.fillText('🌼', canvas.width - 48, canvas.height - 22);
+
+    // Basket
+    const bx = basketX - basketW / 2;
+    const by = canvas.height - 54;
+    ctx.fillStyle = '#f4a261';
+    ctx.beginPath();
+    ctx.roundRect(bx, by, basketW, basketH, [6, 6, 18, 18]);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px Fredoka, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('HAPPINESS', basketX, by + 22);
+
+    // Falling items
+    ctx.font = '30px serif';
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.y += it.speed;
+      ctx.fillText(it.emoji, it.x, it.y);
+
+      // Collision with basket
+      if (it.y >= by - 6 && it.y <= by + basketH && Math.abs(it.x - basketX) < basketW * 0.56) {
+        if (it.type === 'good') {
+          score += it.points;
+          gameScoreEl.textContent = score;
+          playSfx('catch');
+        } else {
+          // Harmless sleepy cloud wobble
+          playSfx('cloud');
+        }
+        items.splice(i, 1);
+        continue;
+      }
+
+      if (it.y > canvas.height + 30) {
+        items.splice(i, 1);
+      }
+    }
+
+    if (gameRunning) {
+      animFrameId = requestAnimationFrame(drawGameScene);
+    }
+  }
+
+  function endMiniGame() {
+    gameRunning = false;
+    clearInterval(countdownInterval);
+    clearInterval(spawnInterval);
+    cancelAnimationFrame(animFrameId);
+
+    gameOverlayTitle.textContent = 'yay! papa collected so much happiness!';
+    gameOverlaySub.innerHTML = `bayam is so proud of papa! 🐹💛<br>Final Score: <strong>${score}</strong>`;
+    gameBadgeArea.innerHTML = `<div class="badge-unlocked">🏅 official happiness collector — 2027</div>`;
+    startGameBtn.textContent = 'Play Again 🔄';
+    gameOverlay.classList.remove('hidden');
+    spawnBurst(['🏅', '☀️', '💖', '✨'], 18);
+  }
+
+  startGameBtn.addEventListener('click', () => {
+    playSfx('pop');
+    score = 0;
+    timeLeft = 30;
+    items = [];
+    gameScoreEl.textContent = '0';
+    gameTimerEl.textContent = '30';
+    gameBadgeArea.innerHTML = '';
+    gameOverlay.classList.add('hidden');
+    gameRunning = true;
+
+    spawnFallingItem();
+    spawnInterval = setInterval(spawnFallingItem, 650);
+    countdownInterval = setInterval(() => {
+      timeLeft--;
+      gameTimerEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        endMiniGame();
+      }
+    }, 1000);
+
+    drawGameScene();
+  });
+
+  /* =========================================================
+     10. CHAPTER SEVEN — SEND PAPA SOME SUNSHINE
+  ========================================================== */
+  const sendSunshineBtn = document.getElementById('sendSunshineBtn');
+  const sunshineToast = document.getElementById('sunshineToast');
+  const globalSun = document.getElementById('globalSun');
+
+  sendSunshineBtn.addEventListener('click', () => {
+    playSfx('catch');
+    globalSun.classList.add('super-bright');
+    document.querySelectorAll('.flower-item').forEach((fl, idx) => {
+      setTimeout(() => fl.classList.add('bloomed'), idx * 110);
+    });
+    sunshineToast.classList.add('show');
+    spawnBurst(['☀️', '🌻', '💖', '🌷', '✨'], 20);
+    setTimeout(() => globalSun.classList.remove('super-bright'), 4000);
+  });
+
+  /* =========================================================
+     11. CHAPTER EIGHT — OUR 2027 WISH LIST
+  ========================================================== */
+  const wishesData = [
+    'make more memories together',
+    'laugh at silly things',
+    'celebrate little milestones',
+    'have more happy days',
+    'support one another',
+    'spend quality time together',
+    'take care of our little family',
+    'watch Bayam grow',
+    'create new traditions',
+    'welcome another year together'
+  ];
+
+  const wishlistGrid = document.getElementById('wishlistGrid');
+  const wishlistBanner = document.getElementById('wishlistBanner');
+
+  wishesData.forEach((wishText) => {
+    const item = document.createElement('div');
+    item.className = 'wish-item';
+    item.innerHTML = `<div class="wish-box"></div><span>${wishText}</span>`;
+    item.addEventListener('click', () => {
+      playSfx('pop');
+      const checked = item.classList.toggle('checked');
+      item.querySelector('.wish-box').textContent = checked ? '⭐' : '';
+      if (checked) {
+        const rect = item.getBoundingClientRect();
+        spawnBurst(['⭐', '✨'], 4, rect.left + 20, rect.top);
+      }
+      const totalChecked = wishlistGrid.querySelectorAll('.wish-item.checked').length;
+      if (totalChecked === wishesData.length) {
+        wishlistBanner.classList.add('show');
+        spawnBurst(['🌟', '💖', '🎉', '☀️'], 18);
+      } else {
+        wishlistBanner.classList.remove('show');
+      }
+    });
+    wishlistGrid.appendChild(item);
+  });
+
+  /* =========================================================
+     12. CHAPTER NINE — REAL-TIME COUNTDOWN & CELEBRATION
+  ========================================================== */
+  const target2027 = new Date('2027-01-01T00:00:00').getTime();
+
+  function update2027Countdown() {
+    const now = Date.now();
+    const diff = target2027 - now;
+    const statusNote = document.getElementById('countdownStatusNote');
+
+    if (diff <= 0) {
+      document.getElementById('cdDays').textContent = '00';
+      document.getElementById('cdHours').textContent = '00';
+      document.getElementById('cdMins').textContent = '00';
+      document.getElementById('cdSecs').textContent = '00';
+      statusNote.textContent = '🎉 Selamat Tahun Baru 2027, Mas Dipta! Babak baru kita sudah resmi dimulai!';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+    document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    statusNote.textContent = 'Menghitung mundur menuju 1 Januari 2027 ✨';
+  }
+
+  update2027Countdown();
+  setInterval(update2027Countdown, 1000);
+
+  document.getElementById('launchFireworksBtn').addEventListener('click', () => {
+    playSfx('catch');
+    spawnBurst(['🎆', '🎇', '🎈', '🦋', '✨', '🌸', '💛'], 26);
+  });
+
+  document.getElementById('openGiftBoxBtn').addEventListener('click', () => {
+    playSfx('catch');
+    const card = document.getElementById('giftRevealCard');
+    card.classList.toggle('open');
+    if (card.classList.contains('open')) {
+      spawnBurst(['🎁', '💖', '☀️', '🐹'], 16);
+    }
+  });
+
+  /* =========================================================
+     13. FINAL CHAPTER — RESTART STORY
+  ========================================================== */
+  document.getElementById('restartStoryBtn').addEventListener('click', () => {
+    playSfx('pop');
+    storybookMain.classList.remove('visible');
+    openingScreen.classList.remove('hidden-story');
+    heroEnvelope.classList.remove('opened');
+    bayamOpening.classList.remove('excited');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
